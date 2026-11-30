@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на приём — Медицинский центр «Bayan Ak»</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Bayan Ak">
+                <span>
+                    <span class="logo__title">Bayan Ak</span>
+                    <span class="logo__subtitle">медицинский центр</span>
+                </span>
+            </a>
+            <div class="header__actions">
+                <a href="tel:+77172000000" class="header__phone">+7 (7172) 00-00-00</a>
+                <a href="cabinet.html" class="header__user" id="headerUser">Войти</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="about.html" class="nav__link">О центре</a></li>
+                <li><a href="labs.html" class="nav__link">Анализы</a></li>
+                <li><a href="appointments.html" class="nav__link nav__link--active">Запись на приём</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                <li><a href="cabinet.html" class="nav__link">Кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="section reveal">
+                <h1>Запись на приём</h1>
+                <p class="section__intro">Здесь работают все CRUD-операции: создание (POST), просмотр (GET),
+                   изменение (PUT) и удаление (DELETE) записей. Данные хранятся в базе SQLite.</p>
+            </section>
+
+            <section class="section booking reveal">
+                <form class="form" id="appointmentForm" novalidate>
+                    <h2 id="formTitle">Новая запись</h2>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="patient_name">Ф.И.О. пациента</label>
+                            <input type="text" id="patient_name" name="patient_name" placeholder="Акбота Музаффарова" required minlength="2" maxlength="80">
+                        </div>
+                        <div class="form__group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+7 701 123 45 67" required>
+                        </div>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="service_id">Направление</label>
+                            <select id="service_id" name="service_id" required></select>
+                        </div>
+                        <div class="form__group">
+                            <label for="status">Статус</label>
+                            <select id="status" name="status">
+                                <option value="new">Новая</option>
+                                <option value="confirmed">Подтверждена</option>
+                                <option value="done">Приём состоялся</option>
+                                <option value="cancelled">Отменена</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="appointment_date">Дата</label>
+                            <input type="date" id="appointment_date" name="appointment_date" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="appointment_time">Время (08:00–19:30)</label>
+                            <input type="time" id="appointment_time" name="appointment_time" min="08:00" max="19:30" step="1800" required>
+                        </div>
+                    </div>
+                    <div class="form__group">
+                        <label for="comment">Жалобы / комментарий</label>
+                        <textarea id="comment" name="comment" maxlength="500" placeholder="Опишите жалобы или вопрос"></textarea>
+                    </div>
+                    <p class="form__error" id="formError" role="alert"></p>
+                    <div class="form__actions">
+                        <button type="submit" class="btn" id="submitButton">Записаться</button>
+                        <button type="button" class="btn btn--ghost" id="cancelEdit" hidden>Отменить редактирование</button>
+                    </div>
+                </form>
+
+                <aside class="booking__info">
+                    <h3>Как это работает</h3>
+                    <ol class="steps">
+                        <li><span>POST</span> «Записаться» создаёт запись</li>
+                        <li><span>GET</span> список ниже загружается с сервера</li>
+                        <li><span>PUT</span> «Изменить» сохраняет правки</li>
+                        <li><span>DELETE</span> «Удалить» стирает запись</li>
+                    </ol>
+                    <p>Все запросы можно отправить и вручную на странице <a href="/api-docs">Swagger</a>.</p>
+                </aside>
+            </section>
+
+            <section class="section reveal">
+                <div class="list-header">
+                    <h2>Список записей <span class="counter" id="counter">0</span></h2>
+                    <div class="filters">
+                        <input type="search" id="search" placeholder="Поиск по имени или телефону" aria-label="Поиск">
+                        <select id="statusFilter" aria-label="Фильтр по статусу">
+                            <option value="">Все статусы</option>
+                            <option value="new">Новые</option>
+                            <option value="confirmed">Подтверждённые</option>
+                            <option value="done">Состоялись</option>
+                            <option value="cancelled">Отменённые</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="appointments" id="appointmentsList">
+                    <p class="loading">Загрузка…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Медицинский центр «Bayan Ak». Все права защищены.</p>
+            <p>г. Астана &middot; Пн–Сб 08:00–20:00 &middot; <a href="/api-docs" class="footer__link">API (Swagger)</a></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+    <script src="js/appointments.js"></script>
+</body>
+</html>

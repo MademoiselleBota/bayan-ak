@@ -1,0 +1,25 @@
+# Запуск: docker compose up --build
+# Тесты:  docker compose run --rm tests
+services:
+  web:
+    build:
+      context: .
+      target: production
+    image: bayan-ak:2.0
+    container_name: bayan-ak
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production}
+    volumes:
+      - bayan-data:/app/data      # база SQLite сохраняется между перезапусками
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]            # не запускается при обычном docker compose up
+
+volumes:
+  bayan-data:

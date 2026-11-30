@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Медицинский центр «Bayan Ak»</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Bayan Ak">
+                <span>
+                    <span class="logo__title">Bayan Ak</span>
+                    <span class="logo__subtitle">медицинский центр</span>
+                </span>
+            </a>
+            <div class="header__actions">
+                <a href="tel:+77172000000" class="header__phone">+7 (7172) 00-00-00</a>
+                <a href="cabinet.html" class="header__user" id="headerUser">Войти</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link nav__link--active">Главная</a></li>
+                <li><a href="about.html" class="nav__link">О центре</a></li>
+                <li><a href="labs.html" class="nav__link">Анализы</a></li>
+                <li><a href="appointments.html" class="nav__link">Запись на приём</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                <li><a href="cabinet.html" class="nav__link">Кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="slider" id="slider" aria-roledescription="карусель" aria-label="Главные новости центра">
+                <div class="slider__track">
+                    <div class="slide slide--teal" role="group" aria-roledescription="слайд" aria-label="1 из 3">
+                        <div class="slide__text">
+                            <h1>Забота о вашем здоровье - каждый день</h1>
+                            <p>Современная диагностика, опытные врачи и внимательное отношение к каждому пациенту.</p>
+                            <a href="appointments.html" class="btn">Записаться на приём</a>
+                        </div>
+                        <div class="slide__art" aria-hidden="true">🏥</div>
+                    </div>
+                    <div class="slide slide--blue" role="group" aria-roledescription="слайд" aria-label="2 из 3">
+                        <div class="slide__text">
+                            <h1>Анализы — результаты в день сдачи</h1>
+                            <p>Более 300 видов лабораторных исследований. Готовые результаты приходят на e-mail.</p>
+                            <a href="labs.html" class="btn">Смотреть анализы</a>
+                        </div>
+                        <div class="slide__art" aria-hidden="true">🔬</div>
+                    </div>
+                    <div class="slide slide--orange" role="group" aria-roledescription="слайд" aria-label="3 из 3">
+                        <div class="slide__text">
+                            <h1>Онлайн-запись за 1 минуту</h1>
+                            <p>Выберите врача, дату и время — запись сохранится, а в личном кабинете вы увидите все свои визиты.</p>
+                            <a href="cabinet.html" class="btn">Личный кабинет</a>
+                        </div>
+                        <div class="slide__art" aria-hidden="true">📅</div>
+                    </div>
+                </div>
+                <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Предыдущий слайд">&#8249;</button>
+                <button class="slider__arrow slider__arrow--next" type="button" aria-label="Следующий слайд">&#8250;</button>
+                <div class="slider__dots"></div>
+            </section>
+
+            <section class="section reveal">
+                <h2>Наши услуги</h2>
+                <p class="section__intro">Список услуг загружается с сервера (<code>GET /api/services</code>).
+                   Нажмите «Записаться» - услуга подставится в форму записи.</p>
+                <div class="cards" id="servicesCards">
+                    <p class="loading">Загрузка услуг…</p>
+                </div>
+            </section>
+
+            <section class="section stats reveal">
+                <div class="stats__item"><strong data-count="10">0</strong><span>лет работы</span></div>
+                <div class="stats__item"><strong data-count="35">0</strong><span>врачей</span></div>
+                <div class="stats__item"><strong data-count="300">0</strong><span>видов анализов</span></div>
+                <div class="stats__item"><strong data-count="50000">0</strong><span>пациентов</span></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Медицинский центр «Bayan Ak». Все права защищены.</p>
+            <p>г. Астана &middot; Пн–Сб 08:00–20:00 &middot; <a href="/api-docs" class="footer__link">API (Swagger)</a></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

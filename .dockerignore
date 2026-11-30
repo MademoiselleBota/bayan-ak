@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.env
+npm-debug.log
+coverage
+*.db
+data
+Dockerfile
+docker-compose.yml
+.DS_Store

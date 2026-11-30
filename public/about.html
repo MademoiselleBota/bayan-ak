@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О центре — Медицинский центр «Bayan Ak»</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Bayan Ak">
+                <span>
+                    <span class="logo__title">Bayan Ak</span>
+                    <span class="logo__subtitle">медицинский центр</span>
+                </span>
+            </a>
+            <div class="header__actions">
+                <a href="tel:+77172000000" class="header__phone">+7 (7172) 00-00-00</a>
+                <a href="cabinet.html" class="header__user" id="headerUser">Войти</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="about.html" class="nav__link nav__link--active">О центре</a></li>
+                <li><a href="labs.html" class="nav__link">Анализы</a></li>
+                <li><a href="appointments.html" class="nav__link">Запись на приём</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                <li><a href="cabinet.html" class="nav__link">Кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="section about reveal">
+                <div class="about__image">
+                    <img src="images/clinic.svg" alt="Медицинский центр Bayan Ak">
+                </div>
+                <div class="about__text">
+                    <h1>О центре</h1>
+                    <p>Медицинский центр «Bayan Ak» работает в Астане с 2015 года. Мы объединили
+                       в одном месте приём специалистов, лабораторию и инструментальную диагностику,
+                       чтобы пациент мог пройти обследование за один визит.</p>
+                    <p>Наша цель - доступная и качественная медицинская помощь для всей семьи.</p>
+                    <ul class="facts">
+                        <li><strong>10+</strong>лет работы</li>
+                        <li><strong>35</strong>врачей</li>
+                        <li><strong>300+</strong>видов анализов</li>
+                        <li><strong>50 000</strong>пациентов</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <h2>Наши врачи</h2>
+                <div class="cards">
+                <article class="card">
+                    <div class="card__icon">👩‍⚕️</div>
+                    <h3>Баян Бейсова</h3>
+                    <p class="card__text">Главный врач, педиат, терапевт. Стаж 38 лет.</p>
+                    <span class="card__price">Терапия</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">👨‍⚕️</div>
+                    <h3>Нурлан Ахметов</h3>
+                    <p class="card__text">Кардиолог высшей категории. Стаж 15 лет.</p>
+                    <span class="card__price">Кардиология</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">👩‍⚕️</div>
+                    <h3>Динара Жумабаева</h3>
+                    <p class="card__text">Педиатр. Стаж 12 лет.</p>
+                    <span class="card__price">Педиатрия</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">👨‍⚕️</div>
+                    <h3>Ержан Касымов</h3>
+                    <p class="card__text">Врач УЗИ-диагностики. Стаж 10 лет.</p>
+                    <span class="card__price">УЗИ</span>
+                </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Медицинский центр «Bayan Ak». Все права защищены.</p>
+            <p>г. Астана &middot; Пн-Сб 08:00-20:00 &middot; <a href="/api-docs" class="footer__link">API (Swagger)</a></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+</body>
+</html>

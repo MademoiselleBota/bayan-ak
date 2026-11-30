@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализы — Медицинский центр «Bayan Ak»</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Bayan Ak">
+                <span>
+                    <span class="logo__title">Bayan Ak</span>
+                    <span class="logo__subtitle">медицинский центр</span>
+                </span>
+            </a>
+            <div class="header__actions">
+                <a href="tel:+77172000000" class="header__phone">+7 (7172) 00-00-00</a>
+                <a href="cabinet.html" class="header__user" id="headerUser">Войти</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="about.html" class="nav__link">О центре</a></li>
+                <li><a href="labs.html" class="nav__link nav__link--active">Анализы</a></li>
+                <li><a href="appointments.html" class="nav__link">Запись на приём</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                <li><a href="cabinet.html" class="nav__link">Кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="section reveal">
+                <h1>Лабораторные анализы</h1>
+                <p class="section__intro">Забор материала проводится ежедневно с 08:00 до 11:00.
+                   Результаты приходят на электронную почту.</p>
+            </section>
+
+            <section class="section reveal">
+                <h2>Популярные комплексы</h2>
+                <div class="cards">
+                <article class="card">
+                    <div class="card__icon">🩸</div>
+                    <h3>Базовый чек-ап</h3>
+                    <p class="card__text">ОАК, ОАМ, глюкоза, холестерин.</p>
+                    <span class="card__price">9 900 ₸</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">💪</div>
+                    <h3>Для женщин</h3>
+                    <p class="card__text">Гормоны, ферритин, витамин D, ОАК.</p>
+                    <span class="card__price">18 500 ₸</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">🏃</div>
+                    <h3>Для мужчин</h3>
+                    <p class="card__text">ПСА, тестостерон, биохимия, ОАК.</p>
+                    <span class="card__price">17 000 ₸</span>
+                </article>
+                <article class="card">
+                    <div class="card__icon">🧒</div>
+                    <h3>Для детей</h3>
+                    <p class="card__text">ОАК, ОАМ, анализ кала, глюкоза.</p>
+                    <span class="card__price">7 500 ₸</span>
+                </article>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <h2>Прайс-лист</h2>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr><th>Анализ</th><th>Раздел</th><th>Срок</th><th>Цена</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Общий анализ крови</td><td>Гематология</td><td>1 день</td><td>2 500 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Биохимический анализ крови</td><td>Биохимия</td><td>1 день</td><td>6 800 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Глюкоза крови</td><td>Биохимия</td><td>1 день</td><td>1 500 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Гормоны щитовидной железы (ТТГ, Т4)</td><td>Гормоны</td><td>2 дня</td><td>5 400 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Общий анализ мочи</td><td>Клиническая химия</td><td>1 день</td><td>1 800 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Витамин D</td><td>Витамины</td><td>3 дня</td><td>7 200 ₸</td>
+                        </tr>
+                        <tr>
+                            <td>Ферритин</td><td>Биохимия</td><td>1 день</td><td>3 900 ₸</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="section__note"><a href="appointments.html?service=5" class="btn btn--outline">Записаться в лабораторию</a></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Медицинский центр «Bayan Ak». Все права защищены.</p>
+            <p>г. Астана &middot; Пн–Сб 08:00–20:00 &middot; <a href="/api-docs" class="footer__link">API (Swagger)</a></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+</body>
+</html>

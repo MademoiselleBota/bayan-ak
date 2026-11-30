@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Медицинский центр «Bayan Ak»</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Логотип Bayan Ak">
+                <span>
+                    <span class="logo__title">Bayan Ak</span>
+                    <span class="logo__subtitle">медицинский центр</span>
+                </span>
+            </a>
+            <div class="header__actions">
+                <a href="tel:+77172000000" class="header__phone">+7 (7172) 00-00-00</a>
+                <a href="cabinet.html" class="header__user" id="headerUser">Войти</a>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="about.html" class="nav__link">О центре</a></li>
+                <li><a href="labs.html" class="nav__link">Анализы</a></li>
+                <li><a href="appointments.html" class="nav__link">Запись на приём</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                <li><a href="cabinet.html" class="nav__link nav__link--active">Кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="section reveal">
+                <h1>Личный кабинет</h1>
+                <p class="section__intro" id="cabinetIntro">Войдите или зарегистрируйтесь, чтобы видеть свои записи на приём.</p>
+            </section>
+
+            <!-- Гость: вход и регистрация -->
+            <section class="section auth" id="guestView">
+                <div class="tabs" role="tablist">
+                    <button class="tabs__btn tabs__btn--active" type="button" role="tab" data-tab="loginForm">Вход</button>
+                    <button class="tabs__btn" type="button" role="tab" data-tab="registerForm">Регистрация</button>
+                </div>
+
+                <form class="form tab-panel" id="loginForm" novalidate>
+                    <h2>Вход</h2>
+                    <div class="form__group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" autocomplete="email" required>
+                    </div>
+                    <div class="form__group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" autocomplete="current-password" required>
+                    </div>
+                    <p class="form__error" role="alert"></p>
+                    <button type="submit" class="btn">Войти</button>
+                </form>
+
+                <form class="form tab-panel" id="registerForm" novalidate hidden>
+                    <h2>Регистрация</h2>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="regFirstName">Имя</label>
+                            <input type="text" id="regFirstName" autocomplete="given-name" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="regLastName">Фамилия</label>
+                            <input type="text" id="regLastName" autocomplete="family-name" required>
+                        </div>
+                    </div>
+                    <div class="form__group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" autocomplete="email" required>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="regPassword">Пароль</label>
+                            <input type="password" id="regPassword" autocomplete="new-password" required>
+                            <div class="strength" aria-hidden="true"><span id="strengthBar"></span></div>
+                            <small class="hint">Не менее 8 символов, буквы и цифры</small>
+                        </div>
+                        <div class="form__group">
+                            <label for="regConfirm">Повторите пароль</label>
+                            <input type="password" id="regConfirm" autocomplete="new-password" required>
+                        </div>
+                    </div>
+                    <p class="form__error" role="alert"></p>
+                    <button type="submit" class="btn">Зарегистрироваться</button>
+                </form>
+            </section>
+
+            <!-- Вошедший пользователь -->
+            <section class="section" id="userView" hidden>
+                <div class="profile reveal">
+                    <div class="profile__avatar" id="avatar">А</div>
+                    <div class="profile__info">
+                        <h2 id="profileName"></h2>
+                        <p id="profileEmail"></p>
+                        <p class="profile__meta">
+                            <span class="badge" id="profileRole"></span>
+                            <span>Зарегистрирован: <b id="profileCreated"></b></span>
+                            <span>Последний вход: <b id="profileLastLogin"></b></span>
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn--ghost" id="logoutButton">Выйти</button>
+                </div>
+
+                <div class="cabinet-grid">
+                    <form class="form reveal" id="profileForm" novalidate>
+                        <h3>Редактировать профиль</h3>
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="pFirstName">Имя</label>
+                                <input type="text" id="pFirstName" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="pLastName">Фамилия</label>
+                                <input type="text" id="pLastName" required>
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="pEmail">Email</label>
+                            <input type="email" id="pEmail" required>
+                        </div>
+                        <p class="form__error" role="alert"></p>
+                        <button type="submit" class="btn">Сохранить</button>
+                    </form>
+
+                    <form class="form reveal" id="passwordForm" novalidate>
+                        <h3>Сменить пароль</h3>
+                        <div class="form__group">
+                            <label for="oldPassword">Старый пароль</label>
+                            <input type="password" id="oldPassword" autocomplete="current-password" required>
+                        </div>
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="newPassword">Новый пароль</label>
+                                <input type="password" id="newPassword" autocomplete="new-password" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="newConfirm">Повторите</label>
+                                <input type="password" id="newConfirm" autocomplete="new-password" required>
+                            </div>
+                        </div>
+                        <p class="form__error" role="alert"></p>
+                        <button type="submit" class="btn">Изменить пароль</button>
+                    </form>
+                </div>
+
+                <div class="section reveal">
+                    <h2>Мои записи</h2>
+                    <div class="appointments" id="myAppointments"></div>
+                </div>
+
+                <!-- Панель администратора: видна только роли admin -->
+                <div class="admin reveal" id="adminPanel" hidden>
+                    <h2>Панель администратора</h2>
+                    <div class="stats stats--admin" id="adminStats"></div>
+                    <h3>Пользователи</h3>
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead>
+                                <tr><th>ID</th><th>Имя и фамилия</th><th>Email</th><th>Роль</th><th>Последний вход</th><th></th></tr>
+                            </thead>
+                            <tbody id="usersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 Медицинский центр «Bayan Ak». Все права защищены.</p>
+            <p>г. Астана &middot; Пн–Сб 08:00–20:00 &middot; <a href="/api-docs" class="footer__link">API (Swagger)</a></p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/main.js"></script>
+    <script src="js/cabinet.js"></script>
+</body>
+</html>
