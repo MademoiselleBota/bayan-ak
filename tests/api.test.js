@@ -203,3 +203,13 @@ describe("Аутентификация и роли", () => {
         assert.equal(blocked.status, 429);
     });
 });
+
+describe("Сессия", () => {
+    const app = createApp({ dbFile: ":memory:" });
+
+    test("GET /api/session без входа - authenticated: false", async () => {
+        const res = await request(app).get("/api/session");
+        assert.equal(res.status, 200);
+        assert.equal(res.body.authenticated, false);
+    });
+});
