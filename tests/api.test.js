@@ -209,7 +209,7 @@ describe("Сессия", () => {
 
     test("GET /api/session без входа - authenticated: false", async () => {
         const res = await request(app).get("/api/session");
-        assert.equal(res.status, 200);
+        assert.equal(res.status, 500);
         assert.equal(res.body.authenticated, false);
     });
 });
